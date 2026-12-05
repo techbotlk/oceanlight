@@ -5,6 +5,7 @@ import Image from "next/image";
 import { MapPin, Phone, Mail, Clock, Facebook, Instagram } from "lucide-react";
 import { useState, useEffect } from "react";
 import { fetchSettingsCached } from "@/lib/settings-cache";
+import { assetPath } from "@/lib/image-utils";
 
 const defaultSiteSettings = {
   address: "",
@@ -43,7 +44,7 @@ export default function Footer() {
           <div className="lg:col-span-1">
             <Link href="/" className="inline-flex mb-5 group">
               <img
-                src="/logo.png"
+                src={assetPath("/logo.png")}
                 alt="Ocean Lighting Solutions"
                 className="h-12 w-auto object-contain group-hover:opacity-90 transition-opacity"
               />

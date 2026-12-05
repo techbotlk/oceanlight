@@ -13,6 +13,7 @@ import { useCompare } from "@/context/CompareContext";
 import SearchModal from "@/components/ui/SearchModal";
 import Image from "next/image";
 import { fetchSettingsCached } from "@/lib/settings-cache";
+import { assetPath } from "@/lib/image-utils";
 import { categories as staticCategories } from "@/lib/data";
 import { Category } from "@/lib/types";
 
@@ -124,7 +125,7 @@ export default function Navbar() {
             {/* Logo */}
             <Link href="/" className="flex items-center shrink-0 group">
               <img
-                src="/logo.png"
+                src={assetPath("/logo.png")}
                 alt="Ocean Lighting Solutions"
                 className="h-10 md:h-12 w-auto object-contain group-hover:opacity-90 transition-opacity"
               />

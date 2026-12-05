@@ -6,6 +6,7 @@ import { ArrowRight, Phone, Sparkles, ChevronDown } from "lucide-react";
 import { motion, AnimatePresence, useScroll, useTransform, useMotionValue, useSpring } from "framer-motion";
 
 import { fetchSettingsCached } from "@/lib/settings-cache";
+import { assetPath } from "@/lib/image-utils";
 
 const defaultSiteSettings = {
   telephone: "",
@@ -19,7 +20,7 @@ const slides = [
     titleEnd: " with Style",
     subtitle: "From crystal chandeliers to architectural downlights — premium LED lighting engineered for elegance.",
     // ── Replace with your own image: place file at public/hero/slide-1.jpg ──
-    image: "/hero/slide-1.jpg",
+    image: assetPath("/hero/slide-1.jpg"),
     cta: { text: "Explore Lighting", href: "/lighting" },
     accent: "#D4AF37",
     tag: "10+ Years in Sri Lanka",
@@ -31,7 +32,7 @@ const slides = [
     titleEnd: " Experience",
     subtitle: "Thermostatic rain showers, smart toilets, waterfall faucets — luxury bathware for discerning homes.",
     // ── Replace with your own image: place file at public/hero/slide-2.jpg ──
-    image: "/hero/slide-2.jpg",
+    image: assetPath("/hero/slide-2.jpg"),
     cta: { text: "Explore Bathware", href: "/bathware" },
     accent: "#D4AF37",
     tag: "9 Product Categories",

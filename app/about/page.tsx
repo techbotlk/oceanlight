@@ -1,6 +1,7 @@
 import { Metadata } from "next";
 import { Shield, Award, Users, Zap, Target, Eye, Heart, Sparkles } from "lucide-react";
 import Link from "next/link";
+import { assetPath } from "@/lib/image-utils";
 
 export const metadata: Metadata = {
   title: "About Ocean Lighting Solutions | Premium LED & Bathware Negombo",
@@ -85,7 +86,7 @@ export default function AboutPage() {
             <div className="relative">
               <div className="rounded-3xl overflow-hidden border border-brand-border">
                 <img
-                  src="/images/our-heritage.jpg"
+                  src={assetPath("/images/our-heritage.jpg")}
                   alt="Ocean Lighting Solutions Showroom"
                   className="w-full h-[450px] object-cover"
                 />

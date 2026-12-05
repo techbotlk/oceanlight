@@ -2,6 +2,7 @@
 
 import { Shield, Award, Truck, HeadphonesIcon, Zap, Star } from "lucide-react";
 import { motion } from "framer-motion";
+import { assetPath } from "@/lib/image-utils";
 
 const features = [
   { icon: Award,          title: "Premium Quality",         description: "Every product meets strict international quality standards — from LED fittings to ceramic bathroom suites.", color: "from-gold/20 to-gold/5",    iconBg: "bg-gold/15 text-gold border-gold/25" },
@@ -45,7 +46,7 @@ export default function WhyChooseUs() {
             {/* Main image with 3D tilt feel */}
             <div className="relative rounded-3xl overflow-hidden border border-brand-border group">
               <img
-                src="/images/why-choose-us.jpg"
+                src={assetPath("/images/why-choose-us.jpg")}
                 alt="Ocean Lighting Solutions Showroom"
                 className="w-full h-[520px] object-cover group-hover:scale-105 transition-transform duration-700"
                 loading="lazy"

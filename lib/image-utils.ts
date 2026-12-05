@@ -9,16 +9,31 @@
  * - External image hotlinking protection bypass via referrerPolicy="no-referrer" & /api/image-proxy
  */
 
+const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH || "";
+
+/**
+ * Prepends the configured basePath (e.g. /oceanlight on GitHub Pages) to local public/ asset paths.
+ */
+export function assetPath(path: string): string {
+  if (!path) return path;
+  if (!path.startsWith("/")) return path;
+  if (BASE_PATH && path.startsWith(`${BASE_PATH}/`)) return path;
+  return `${BASE_PATH}${path}`;
+}
+
 /**
  * Synchronously normalizes known URL patterns into direct image URLs.
  */
 export function normalizeImageUrl(rawUrl: string | null | undefined): string {
-  if (!rawUrl || typeof rawUrl !== "string") return "/placeholder-product.jpg";
+  if (!rawUrl || typeof rawUrl !== "string") return assetPath("/placeholder-product.jpg");
   let url = rawUrl.trim();
-  if (!url) return "/placeholder-product.jpg";
+  if (!url) return assetPath("/placeholder-product.jpg");
 
-  // If it's a relative path or data URL, leave as-is
-  if (url.startsWith("/") || url.startsWith("data:") || url.startsWith("blob:")) {
+  // If it's a relative path or data URL, prefix basePath for relative public paths
+  if (url.startsWith("/")) {
+    return assetPath(url);
+  }
+  if (url.startsWith("data:") || url.startsWith("blob:")) {
     return url;
   }
 
@@ -72,9 +87,9 @@ export function normalizeImageUrl(rawUrl: string | null | undefined): string {
  * Returns a normalized product image URL, falling back to placeholder if empty.
  */
 export function getProductImage(url?: string | null): string {
-  if (!url || typeof url !== "string") return "/placeholder-product.jpg";
+  if (!url || typeof url !== "string") return assetPath("/placeholder-product.jpg");
   const normalized = normalizeImageUrl(url);
-  return normalized || "/placeholder-product.jpg";
+  return normalized || assetPath("/placeholder-product.jpg");
 }
 
 /**
@@ -98,7 +113,7 @@ export function handleImageFallback(e: React.SyntheticEvent<HTMLImageElement>) {
 
   // Final fallback to placeholder
   img.dataset.fallbackApplied = "final";
-  img.src = "/placeholder-product.jpg";
+  img.src = assetPath("/placeholder-product.jpg");
 }
 
 /**

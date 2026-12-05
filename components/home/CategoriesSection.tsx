@@ -4,6 +4,7 @@ import { useState, useEffect } from "react";
 import Link from "next/link";
 import { ArrowRight, Sparkles } from "lucide-react";
 import { Category, Product } from "@/lib/types";
+import { assetPath } from "@/lib/image-utils";
 
 const LIGHTING_SLUGS = [
   "indoor-lighting", "outdoor-lighting", "commercial-lighting",
@@ -29,12 +30,12 @@ function CategoryCard({ category, count, small = false }: {
     >
       <div className={`relative overflow-hidden ${small ? "h-32" : "h-40"}`}>
         <img
-          src={category.image || "/placeholder-product.jpg"}
+          src={assetPath(category.image || "/placeholder-product.jpg")}
           alt={category.name}
           className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
           loading="lazy"
           onError={(e) => {
-            (e.target as HTMLImageElement).src = "/placeholder-product.jpg";
+            (e.target as HTMLImageElement).src = assetPath("/placeholder-product.jpg");
           }}
         />
         <div className="absolute inset-0 bg-gradient-to-t from-brand-dark/70 via-brand-dark/20 to-transparent" />
